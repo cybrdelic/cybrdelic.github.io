@@ -132,7 +132,7 @@ h1{font-size:clamp(11px,2.7svh,14px)}.intro h1{margin:0}.intro nav{margin-top:.6
 }
 .picture>img{display:block;margin:auto;width:100%;height:100%;object-fit:contain}
 .end{padding:1.5em var(--edge) 4em;text-align:right}
-@media(max-width:760px){#collection{padding-inline:2vw}.roll-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:11.6vw}#collection button{grid-column:span min(6,var(--x))}}
+@media(max-width:760px){#collection{padding-inline:2vw}.roll-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:11.6vw}#collection button{grid-area:span var(--mh) / span var(--mw)}}
 @media(prefers-reduced-motion:reduce){#collection button:hover img{scale:1}}
 
 .actions{display:flex;align-items:center;gap:1.65em}
@@ -319,13 +319,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ::view-transition-image-pair(artwork){overflow:hidden;isolation:isolate}
 ::view-transition-old(artwork),::view-transition-new(artwork){height:100%;width:100%;object-fit:cover;animation-duration:.66s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.48s}
-#collection .roll-grid{grid-auto-flow:row;grid-auto-rows:6vw;row-gap:1.3vw}
-#collection button{--in:0px!important;--out:0px!important}
-
-@media(max-width:760px){
- #collection .roll-grid{grid-auto-rows:12vw;row-gap:2vw}
- #collection .roll-grid button{grid-column:span var(--mobile);grid-row:span var(--height)}
-}
 .end{height:100svh;position:relative;padding:0}
 .end canvas{display:block;width:100%;height:100%}
 .end a{position:absolute;left:50%;transform:translateX(-50%);bottom:8%;padding:15px}
@@ -907,10 +900,41 @@ const studies={"cases":{"engine":{"title":"CYBRVYBE Engine","field":"Real-time g
 const study=$('#study'),essay=$('#essay')
 frames.review=['chat','Review',452,980,10,369,432,359]
 frames.listings=['feed','Listing details',452,980,10,210,432,315]
-const projects=['engine','remote','tracker'],experiments=["elements-fire","sigil-studies","amber","gems","supra","human","flume","helios-h7","geo-assemblies","fresnel-optic","driving-studies","lighting-studies","environment-studies","portable-typewriter","dragonfly-jewel","nautilus","volcanic-crater","marine-sextant","car-studio","cylinder-music-box","amethyst","praxinoscope","field-camera","romanesco","cranial-ct","flight-jacket","tendon-hand","bristlecone-snag"]
-
+const projects=['engine','remote','tracker']
+// One cover per study. Desktop and mobile spans use the original dense mosaic.
+// Each tuple gives the study, desktop columns/rows, mobile columns/rows and optional plate.
+const covers=[
+ ['supra',5,3,6,3],
+ ['elements-fire',4,3,2,2],
+ ['human',3,3,4,3],
+ ['helios-h7',5,3,4,2],
+ ['tendon-hand',2,3,2,3],
+ ['flight-jacket',3,3,3,3],
+ ['cranial-ct',2,2,3,2],
+ ['lighting-studies',4,4,4,4],
+ ['field-camera',3,3,2,2],
+ ['fresnel-optic',2,3,2,3],
+ ['marine-sextant',3,2,3,3],
+ ['portable-typewriter',4,4,3,3],
+ ['cylinder-music-box',3,3,2,2],
+ ['amber',3,2,4,3],
+ ['praxinoscope',2,2,2,2],
+ ['geo-assemblies',4,3,4,3],
+ ['car-studio',3,2,3,3],
+ ['driving-studies',5,4,3,3],
+ ['environment-studies',5,4,4,4],
+ ['bristlecone-snag',3,3,2,2],
+ ['romanesco',2,2,2,2],
+ ['nautilus',2,2,3,3],
+ ['dragonfly-jewel',4,4,3,2],
+ ['gems',3,2,4,3],
+ ['amethyst',2,2,2,2],
+ ['volcanic-crater',3,3,2,2],
+ ['flume',5,4,6,4],
+ ['sigil-studies',7,4,6,4,2]
+]
+const experiments=covers.map(([slug])=>slug)
 const elem=(tag,cls="",txt="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
-const captures=[["study-supra-fire.webp",1280,566],["study-kino-ao01.webp",1536,768],["study-helios.webp",2048,858],["study-flume.webp",960,540],["study-gems.webp",1280,720],["51f04ae46a56e3.webp",1920,1440],["1c58083b18f641.webp",1920,1080],["d33327bceed2b1.webp",544,306],["39429dfdf37a89.webp",1920,1080],["79717289ebf987.webp",1920,1080],["020a27c59e6da8.webp",2400,1800],["33e742fa358e24.webp",1920,1080],["2e0151daab7d5f.webp",1440,1080],["859caf699a742b.webp",2400,1800],["6195a8e16e720b.webp",560,315],["90c4a30f53cfe6.webp",960,540],["cbd2f77751fa5a.webp",960,540],["5980afb2b3e050.webp",2400,1800],["875887d5769ed7.webp",960,540],["57b1b12969848d.webp",1440,1080],["a096b4ec0e37a8.webp",960,640],["9c7dfc2defc2e6.webp",960,640],["58510233f88df4.webp",560,315],["ed2650598b681f.webp",1920,1440],["15af692c57ee3b.webp",1920,1080],["a641a153007020.webp",1800,1350],["38c64a9698ce49.webp",1920,1440],["a9d99668e310db.webp",1920,1440],["500f6ac248ca4c.webp",900,550],["3ce260b3d6466e.webp",1920,1440],["f7e5a21652b1a3.webp",900,550],["f2541bfa9941f9.webp",512,288],["55b72e6a99d485.webp",960,540],["df0b848dd7b060.webp",1920,1440],["19e7d40d9ad5cb.webp",1920,1440],["1f7f2938e4ec9f.webp",1440,810],["b080516e1da347.webp",2400,1800],["5d26b990ec057e.webp",2400,1800],["4ab2f8db6d5d24.webp",960,540],["5099b7b530b35a.webp",512,288],["10e739ca164b5c.webp",2400,1800],["6d3d8a82365a77.webp",1920,1440],["fd2d437748ee30.webp",960,540],["4eb3761ac4ea66.webp",1920,1080],["1cdfd475893c63.webp",900,550],["edb3700061408d.webp",960,540],["93958f98d41c0c.webp",1920,1080],["b400c3248798c5.webp",1920,1440],["7ae319e0178465.webp",2400,1800],["f34f21387c87c8.webp",900,550],["edc586bb16d4ad.webp",480,270],["24014d5d5ee3e4.webp",1920,1440],["66ac60167d6bb4.webp",2400,1800],["c0e02eb5d40e4d.webp",900,550],["89d331cb3c939a.webp",960,540],["45e57cb24bf2ef.webp",2400,1800],["aa6624abc13c19.webp",476,268],["e08de4b0da6d71.webp",960,540],["a59ac77921ed4d.webp",900,550],["d9a06cf2ad6f89.webp",960,540],["9d140c5d974a03.webp",960,540],["4d75ac283f07db.webp",960,540],["0b27d5beae99e2.webp",960,540],["5ccd5b6b78ce81.webp",960,640],["d7e5498f2c840b.webp",560,315],["28c220337e2163.webp",1920,1440],["0080f5da2dd14e.webp",960,540],["eb107077d43d93.webp",2400,1800],["bb68f489727748.webp",1920,1080],["555a314d5b1f80.webp",1440,1080],["7e52108f0f4f00.webp",900,550],["1582a294e7dd06.webp",900,550],["b81773ec2ff8d9.webp",1800,1350],["1900749ea08df1.webp",1800,1350],["a4a5080b11322b.webp",960,540],["558f348a488282.webp",960,540],["584c501d1cb99a.webp",960,540],["311a47cd60d959.webp",480,270],["1af304b2f44f20.webp",1440,1080],["9f88eb737d32d7.webp",960,540],["aeb20ac5df92e1.webp",1280,854],["ee4cffdaebb57d.webp",960,600],["0af1aa366012e0.webp",1920,1440],["b25f23f20a7126.webp",960,540],["4c3de7926f8241.webp",2400,1800],["c45da69c5ae3e3.webp",1800,1350],["2a062fc45e9fc1.webp",510,287],["0e23ae4bed6fb8.webp",2400,1800],["c058360e6c3c80.webp",1920,1080],["7fa11b2c486178.webp",900,550],["af2b65ec290b23.webp",1800,1350],["5e1566cbab79ec.webp",1920,1440],["b17257af3b95e7.webp",1920,1440],["5f87b490ba9fd1.webp",1800,1350],["9e7c0d316c1f15.webp",960,540],["620e6ec94440fb.webp",520,293],["7fa74e2de03af3.webp",1440,1080],["c362e651746536.webp",2400,1800],["a66bdfc92201e6.webp",960,540],["4b3d8a31039b4b.webp",1440,1080],["00f85f1425a38b.webp",1440,1080],["eed5e702fe3fca.webp",900,550],["e7791155264a32.webp",476,268],["e7fc10dd8bf65a.webp",900,550],["d42f205e728fc0.webp",960,540],["6c90d8cbf78e30.webp",2400,1800],["8cd10911e6275e.webp",1920,1440],["9de147a34c8b35.webp",1440,1080],["c78977cf65eb57.webp",1920,1080],["bdf7ac95c53ea5.webp",2400,1800],["daaf27a9ce10de.webp",510,287],["213aa6a675536b.webp",1280,560],["8a469f95ba1097.webp",1920,1080],["be32b230a4d1de.webp",960,640],["a056a336dabb6d.webp",900,550],["4feb8d653d2a20.webp",900,550],["7fb451a4482bb2.webp",960,540],["269e2d1addf4c9.webp",960,540],["4b9374a13402b3.webp",560,315],["3a1fb961f5815b.webp",960,540],["86bf2c123542ca.webp",1920,1080],["f00f59f468ef29.webp",2400,1800],["d18ab19bcd289b.webp",1440,1080],["80973d7e70cedd.webp",1800,1350],["3244283d3b73bc.webp",1920,1440],["9693313e83233b.webp",1920,1440],["782348805a2420.webp",960,540],["6db7bbd9748f81.webp",900,315],["e22749fcec8e8a.webp",1800,1350],["c65278dcd76d21.webp",1800,1350],["d043c12ddccbd6.webp",960,540],["2d2789463c3275.webp",2400,1800],["570d4e41460170.webp",960,540],["ba92e2d7c6e09c.webp",960,540]]
 const sigilPosters={"sigil-air-motion.webp":"sigil-air.webp","sigil-ice-motion.webp":"sigil-ice.webp","sigil-water-motion.webp":"sigil-water.webp","sigil-lightning-motion.webp":"sigil-lightning.webp"}
 const roll=$('#collection .roll-grid')
 function rollImage(img){
@@ -927,65 +951,22 @@ const near=new IntersectionObserver(changes=>{
 reduced.addEventListener('change',()=>{
  for(const img of roll.querySelectorAll('img[src]'))img.src=rollImage(img)
 })
-const chunk=document.createDocumentFragment()
-function mosaicTile(slug,plate,name,w,h,j,override){
- const tile=document.createElement('button'),img=new Image()
- const wide=w/h>1.42
- const span=override??(j===0?5:j===1?3:j%13===7?5:wide?(j%4===0?3:4):j%4===1?3:2)
- const rows=Math.min(5,Math.max(2,Math.round(span*h/w*1.27)))
- tile.type='button'
- tile.style.setProperty('--x',span);tile.style.setProperty('--y',rows)
- const dir=[-1,1,0,-1,1,0,1,-1][j%8]
- tile.style.setProperty('--in',(dir*(4+j%4))+'vw')
- tile.style.setProperty('--out',(-dir*(3+j%5))+'vw')
+covers.forEach(([slug,x,y,mw,mh,plate=0],j)=>{
  const entry=studies.cases[slug]
- tile.setAttribute('aria-label','Explore '+entry.title+' — '+entry.items[plate][1])
- img.alt='';img.decoding='async';img.dataset.path=name;img.width=w;img.height=h
- tile.append(img);tile.onclick=()=>enterFrom(tile,slug,plate);tile.dataset.order=override===undefined?j:200+j-captures.length
- chunk.append(tile);near.observe(tile)
-}
-const visibleStudies=new Set(experiments)
-const extraMosaic=[["elements-fire",0,"fire-studio-volume.webp",600,318,5],["sigil-studies",1,"sigil-ice-motion.webp",512,288,4],["amber",1,"amber-eclipse.webp",720,450,3],["sigil-studies",2,"sigil-water-motion.webp",512,288,4],["lighting-studies",0,"d9a06cf2ad6f89.webp",960,540,5],["environment-studies",0,"a096b4ec0e37a8.webp",960,640,4],["driving-studies",0,"55b72e6a99d485.webp",960,540,5],["geo-assemblies",0,"1f7f2938e4ec9f.webp",1440,810,4],["sigil-studies",0,"sigil-air-motion.webp",512,288,5],["sigil-studies",3,"sigil-lightning-motion.webp",512,288,4]]
-const insertAfter=[3,3,3,10,16,28,38,48,53,61]
-let seen=0,nextExtra=0
-function addExtra(){
- const [slug,plate,name,w,h,span]=extraMosaic[nextExtra]
- mosaicTile(slug,plate,name,w,h,captures.length+nextExtra++,span)
-}
-for(const [j,[name,w,h]] of captures.entries()){
- const slug=studies.links[j]
- if(!visibleStudies.has(slug))continue
- const plate=studies.cases[slug].items.findIndex(row=>row[2]===j)
- if(plate<0)continue
- mosaicTile(slug,plate,name,w,h,j)
- ++seen
- while(nextExtra<extraMosaic.length&&seen>=insertAfter[nextExtra])addExtra()
-}
-while(nextExtra<extraMosaic.length)addExtra()
-// Each line is a horizontal composition. Keep closeups beside the complete object.
-const sequence=[
- [0,206],[30,58,28],[89,71],[49,114,53,103],[70,101,44],[115,207],
- [2,78,90],[1,128,69],[85,96,41],[10,29,84],[37,91,27,105],
- [51,87,48,5],[204,205],[129,100,125],[55,17,47],[123,12,4],
- [121,33,25,122],[3,203],[201,208,209],[200,202]
-]
-const tilesById=new Map([...chunk.children].map(t=>[+t.dataset.order,t]))
-const ordered=sequence.flat()
-if(new Set(ordered).size===tilesById.size && ordered.length===tilesById.size && ordered.every(k=>tilesById.has(k))){
- sequence.forEach((row,r)=>{
-  const widths=row.length===2?(r%2?[5,7]:[7,5]):row.length===3?[5,3,4]:[3,3,3,3]
-  row.forEach((k,i)=>{
-   const tile=tilesById.get(k)
-   const big=row.length===2||(row.length===3&&i===0)
-   tile.style.setProperty('--x',widths[i])
-   tile.style.setProperty('--y',row.length===2?5:row.length===3?4:3)
-   tile.style.setProperty('--mobile',big?6:3)
-   tile.style.setProperty('--height',big?5:3)
-   roll.append(tile)
-  })
- })
- experiments.splice(0,experiments.length,...new Set(ordered.map(k=>k>=200?extraMosaic[k-200][0]:studies.links[k])))
-}else roll.append(chunk)
+ const [file,label]=entry.items[plate]
+ const tile=elem('button'),img=new Image()
+ tile.type='button'
+ tile.dataset.study=slug
+ tile.setAttribute('aria-label','Explore '+entry.title+' — '+label)
+ const dir=[-1,1,0,-1,1,0,1,-1][j%8]
+ tile.style.cssText='--x:'+x+';--y:'+y+';--mw:'+mw+';--mh:'+mh+
+  ';--in:'+(dir*(4+j%4))+'vw;--out:'+(-dir*(3+j%5))+'vw'
+ img.alt='';img.decoding='async';img.dataset.path=file
+ tile.append(img)
+ tile.onclick=()=>enterFrom(tile,slug,plate)
+ roll.append(tile)
+ near.observe(tile)
+})
 if(location.hash==='#collection')go('collection',true)
 
 
